@@ -131,6 +131,12 @@ textarea{min-height:90px;resize:vertical}
 #iDots{display:flex;gap:8px}#iDots i{width:8px;height:8px;border-radius:50%;background:#ffffff4d;transition:width .2s}#iDots i.on{width:22px;border-radius:4px;background:var(--acc)}
 .invc{background:radial-gradient(120% 80% at 30% 20%,#3a2a10,#0b0b0d 70%);align-items:flex-start}
 .invc::before{display:none}
+.tgts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tgts button{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px;align-items:center;text-align:left;min-height:62px;padding:10px;border-radius:14px;background:#ffffff12;border:1px solid var(--line)}
+.tgts button:last-child{grid-column:1/-1}
+.tgts .ti{grid-row:1/3;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}.tgts svg{width:22px;height:22px}
+.tgts b{font-size:15px;line-height:1.2}.tgts small{font-size:12px;color:var(--mut);line-height:1.3}
+.panel{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
 #rbar{position:sticky;top:64px;z-index:3;background:#0e0e11;padding:10px 0;margin:14px 0 0;font-size:13px;color:var(--mut)}
 #rbar span{display:block;margin-top:6px}
 .chap h3{font:600 24px/1.3 var(--vf);margin:26px 0 12px;color:var(--acc)}
@@ -167,12 +173,19 @@ textarea{min-height:90px;resize:vertical}
 <div id="preview"><img id="shareImg" alt="Story-sized image of the verse"><video id="reelVid" playsinline controls loop hidden></video></div>
 <div class="prog" id="reelProg" hidden><i></i></div>
 <div class="grid2"><button id="mImg" aria-pressed="true">Story image</button><button id="mReel" aria-pressed="false">Reel video (8s)</button><label>Use my photo<input type="file" id="photoIn" accept="image/*" hidden></label><button id="mScene">Use the scene</button></div>
-<label class="small" for="waNote" style="display:block;margin:4px 0 6px">Your personal message (sent with the image or reel)</label>
-<textarea id="waNote" maxlength="400" style="min-height:70px">Thinking of you today. This verse is for you.</textarea>
-<div class="row2" style="margin-top:10px"><button class="wide" id="shareNow">Share to WhatsApp, Instagram…</button></div>
-<div class="row2" style="margin-top:8px"><a class="wide sec" id="waGo" target="_blank" rel="noopener">WhatsApp: message only</a><button class="wide sec" id="saveF">Save to phone</button></div>
-<div class="row2" style="margin-top:8px"><button class="wide sec" id="copyV">Copy verse and message</button><button class="wide sec" id="shInv">Invite to the app</button></div>
+<p class="small" style="margin:6px 0 8px;font-weight:700;color:#fff">Share to</p>
+<div class="tgts" id="tgts">
+<button data-t="igstory"><span class="ti" style="background:radial-gradient(circle at 30% 110%,#fdd36b 0,#f77737 30%,#e1306c 55%,#833ab4 85%)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg></span><b>Instagram Story</b><small>Tap Instagram → Your story</small></button>
+<button data-t="wastatus"><span class="ti" style="background:#25d366"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8" stroke-dasharray="4 2.3"/><circle cx="12" cy="12" r="3.5" fill="#fff" stroke="none"/></svg></span><b>WhatsApp Status</b><small>Tap WhatsApp → My status</small></button>
+<button data-t="wachat"><span class="ti" style="background:#25d366"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><b>WhatsApp chat</b><small>Tap WhatsApp → pick a person or group</small></button>
+<button data-t="fbstory"><span class="ti" style="background:#1877f2"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8h2.5V4.5H14c-2.5 0-4 1.6-4 4V11H7.5v3.5H10V21h3.5v-6.5h2.6l.5-3.5h-3.1V8.7c0-.4.2-.7.5-.7z"/></svg></span><b>Facebook Story</b><small>Tap Facebook → Story</small></button>
+<button data-t="more"><span class="ti" style="background:#3a3a44"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span><b>More apps</b><small>Snapchat, Telegram, Messages…</small></button>
+</div>
+<label class="small" for="waNote" style="display:block;margin:14px 0 6px">Your message (goes with WhatsApp chats and other messages)</label>
+<textarea id="waNote" maxlength="400" style="min-height:64px">Thinking of you today. This verse is for you.</textarea>
 <ol class="steps" id="shareSteps"></ol>
+<div class="row2" style="margin-top:10px"><button class="wide sec" id="saveF">Save to phone</button><a class="wide sec" id="waGo" target="_blank" rel="noopener">WhatsApp text only</a></div>
+<div class="row2" style="margin-top:8px"><button class="wide sec" id="copyV">Copy verse and message</button><button class="wide sec" id="shInv">Invite to the app</button></div>
 <div class="row2" style="margin-top:14px"><button class="wide sec" id="shareClose">Done</button></div></div></div>
 <div id="intro" hidden role="dialog" aria-modal="true" aria-label="Welcome to The Bible app">
 <div id="iTrack">
@@ -492,10 +505,17 @@ async function renderImg(){await fonts();const cv=document.createElement("canvas
 const msgText=()=>{const v=curV,n=$("#waNote").value.trim();return`${n?n+"\n\n":""}"${txt(v)}"\n— ${rf(v)}\n\nSent with The Bible (South Indian Version): ${APP_URL}`};
 function waLink(){$("#waGo").href="https://wa.me/?text="+encodeURIComponent(msgText())}
 async function openShare(el){curEl=el;curV=V[+el.dataset.id];$("#reelVid").removeAttribute("src");setMode("img");waLink();await renderImg();$("#shareSheet").classList.add("on")}
-function fallback(){setSteps(shareMode==="reel"?["This phone or browser won't let the app hand videos to other apps from here.","Tap 'WhatsApp: message only' to send your message and the verse now. Sending the reel itself works in the phone app version."]:["This phone or browser won't let the app hand images to other apps from here, so it takes two steps:","1. Press and hold the image above, then tap Save (or Add to Photos).","2. Tap 'WhatsApp: message only'. Your message opens in WhatsApp; tap + to attach the saved image. For Instagram, open Your story and pick the image."])}
-$("#shareNow").onclick=async()=>{if(recording)return toast("Wait for the reel to finish");if(!curBlob)return;const f=new File([curBlob],"selah-verse."+curExt,{type:curBlob.type||"image/jpeg"});
- try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:msgText()});toast("Shared");return}}catch(e){if(e&&e.name==="AbortError")return}
- fallback()};
+const TG={igstory:{n:"Instagram",how:"Instagram, then Your story",story:1},wastatus:{n:"WhatsApp",how:"WhatsApp, then My status at the top",story:1},wachat:{n:"WhatsApp",how:"WhatsApp, then choose a person or group",story:0},fbstory:{n:"Facebook",how:"Facebook, then Story",story:1},more:{n:"",how:"the app you want",story:0}};
+function fallback(k){const g=TG[k]||TG.more,isV=shareMode==="reel";
+ if(k==="wachat"||k==="more")setSteps(["This browser can't pass "+(isV?"videos":"images")+" to other apps. Two quick steps instead:",isV?"1. Your message and the verse can go now: tap 'WhatsApp text only'.":"1. Press and hold the image above, then tap Save to Photos.",isV?"2. Sending the reel itself needs Safari or Chrome on your phone.":"2. Tap 'WhatsApp text only', then tap + in WhatsApp to attach the saved image."]);
+ else setSteps(["This browser can't open "+g.n+" directly. Two quick steps instead:",isV?"1. Open this app in Safari (iPhone) or Chrome (Android), where sharing reels works.":"1. Press and hold the image above, then tap Save to Photos.",isV?"2. Then tap "+g.n+" again.":"2. Open "+g.n+(k==="wastatus"?", go to Updates, tap + by My status and pick the image.":k==="igstory"?", swipe right to Your story and pick the image.":", tap Create story and pick the image.")])}
+async function shareTo(k){if(recording)return toast("Your reel is still being made. One moment");
+ if(shareMode==="reel"&&!curBlob){toast("Making your reel. Tap again when it's ready");makeReel();return}
+ if(!curBlob)return;const g=TG[k],f=new File([curBlob],"verse."+curExt,{type:curBlob.type||"image/jpeg"});
+ const data=g.story?{files:[f]}:{files:[f],text:msgText()};
+ try{if(navigator.canShare&&navigator.canShare(data)){setSteps(["Opening your share menu. Choose "+g.how+"."]);await navigator.share(data);setSteps([]);toast("Shared 🙏");return}}catch(e){if(e&&e.name==="AbortError"){setSteps([]);return}}
+ fallback(k)}
+$("#tgts").onclick=e=>{const b=e.target.closest("[data-t]");if(b)shareTo(b.dataset.t)};
 $("#saveF").onclick=async()=>{if(recording)return toast("Wait for the reel to finish");const d=dlP?await dlP:null;
  if(d&&curBlob){try{await d.save({filename:"selah-verse."+curExt,data:curBlob});toast("Saved");return}catch(e){toast("Saving was cancelled");return}}
  if(curBlob&&!window.claude){const a=document.createElement("a");a.href=URL.createObjectURL(curBlob);a.download="selah-verse."+curExt;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Saved to your downloads");return}
