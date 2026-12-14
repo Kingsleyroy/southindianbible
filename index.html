@@ -562,7 +562,7 @@ function tab(t){curTab=t;document.querySelectorAll("#nav button").forEach(b=>b.s
  if(t==="bible")renderBible();if(t==="wall")renderWall();if(t==="journal")renderJournal();if(t==="me")renderMe()}
 /* ---------- shared online features (Supabase) ---------- */
 const CFG=window.SELAH_CONFIG||{},CLOUD=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_KEY);
-async function sb(path,opt={}){const r=await fetch(CFG.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/"+path,{...opt,headers:{apikey:CFG.SUPABASE_KEY,Authorization:"Bearer "+CFG.SUPABASE_KEY,"Content-Type":"application/json",...(opt.headers||{})}});if(!r.ok)throw new Error("HTTP "+r.status);const t=await r.text();return t?JSON.parse(t):null}
+async function sb(path,opt={}){const r=await fetch(CFG.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/"+path,{...opt,headers:{apikey:CFG.SUPABASE_KEY,"Content-Type":"application/json",...(opt.headers||{})}});if(!r.ok)throw new Error("HTTP "+r.status);const t=await r.text();return t?JSON.parse(t):null}
 const rpc=(fn,args)=>sb("rpc/"+fn,{method:"POST",body:JSON.stringify(args)});
 const ago=iso=>{const s=(Date.now()-new Date(iso))/1000;return s<3600?Math.max(1,Math.round(s/60))+"m":s<86400?Math.round(s/3600)+"h":Math.round(s/86400)+"d"};
 S.reported=S.reported||[];
