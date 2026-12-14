@@ -696,7 +696,7 @@ async function pullState(){if(!user||!sbc)return;pulling=true;try{const{data}=aw
 function initAuth(){if(!AUTH_ON)return;const s=document.createElement("script");s.src="vendor/supabase.js";
  s.onload=async()=>{try{sbc=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce",storageKey:"bible-auth"}});
   sbc.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;if(user&&(!was||was.id!==user.id)){setTimeout(pullState,0);if(ev==="SIGNED_IN"){$("#authSheet").classList.remove("on");toast("Signed in. Your progress is now saved");if(authThen){const f=authThen;authThen=null;f()}}}if(curTab==="me")renderAccount()});
-  const{data}=await sbc.auth.getSession();user=data.session?data.session.user:null;if(user)pullState();if(curTab==="me")renderAccount()}catch(e){}};
+  const{data}=await sbc.auth.getSession();user=data.session?data.session.user:null;if(user)pullState();else if(S.introSeen&&!S.authAsked&&!iOn){S.authAsked=true;save();setTimeout(()=>{if(!user&&!document.querySelector(".sheet.on"))openAuth()},1500)}if(curTab==="me")renderAccount()}catch(e){}};
  document.head.append(s)}
 let authThen=null;
 function openAuth(then){if(!AUTH_ON||!sbc){then&&then();return}authThen=then||null;$("#authEmailStep").hidden=false;$("#authCodeStep").hidden=true;$("#authSheet").classList.add("on")}
