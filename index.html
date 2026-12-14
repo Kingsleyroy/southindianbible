@@ -202,6 +202,15 @@ textarea{min-height:90px;resize:vertical}
 <div class="row2"><button class="wide" id="invShare">Share link…</button></div>
 <div class="row2" style="margin-top:8px"><a class="wide sec" id="invWa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="wide sec" id="invCopy">Copy link</button></div>
 <div class="row2" style="margin-top:8px"><button class="wide sec" id="invMsg">Copy invite message</button></div></div></div>
+<div class="sheet" id="authSheet" role="dialog" aria-modal="true" aria-labelledby="auh"><div class="panel">
+<h2 id="auh">Save your progress</h2><p class="sub">Sign in to keep your reading plan, notes, prayer points, likes and streak safe, and carry on where you stopped on any phone.</p>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;margin-bottom:14px;cursor:pointer"><input type="checkbox" id="authOk" style="width:22px;height:22px;flex:none;margin-top:1px;accent-color:#f4c95d"><span>I agree that my progress, notes and prayer points are stored to sync my account, as explained in the <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--acc)">privacy policy</a>.</span></label>
+<div class="row2"><button class="wide" id="authG" style="background:#fff;color:#111;display:flex;gap:10px;justify-content:center;align-items:center"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.6-2-6.5-4.8H1.7v3a11.5 11.5 0 0 0 10.3 6.4z"/><path fill="#FBBC05" d="M5.5 14.1a6.9 6.9 0 0 1 0-4.3v-3H1.7a11.5 11.5 0 0 0 0 10.3z"/><path fill="#EA4335" d="M12 4.6c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.7 6.8l3.8 3c.9-2.8 3.5-5.2 6.5-5.2z"/></svg>Continue with Google</button></div>
+<p class="small" style="text-align:center;margin:12px 0">or</p>
+<div id="authEmailStep"><input class="inp" type="email" id="authEmail" placeholder="Your email address" autocomplete="email" aria-label="Email address"><div class="row2" style="margin-top:8px"><button class="wide sec" id="authSend">Email me a sign-in code</button></div></div>
+<div id="authCodeStep" hidden><p class="small" id="authSentTo" style="margin:0 0 8px"></p><input class="inp" id="authCode" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" maxlength="10" aria-label="Sign-in code"><div class="row2" style="margin-top:8px"><button class="wide" id="authVerify">Sign in</button></div><button id="authBack" class="small" style="margin-top:10px;text-decoration:underline;min-height:44px">Use a different email</button></div>
+<div class="row2" style="margin-top:14px"><button class="wide sec" id="authLater">Not now</button></div>
+</div></div>
 <div class="sheet" id="planSheet" role="dialog" aria-modal="true" aria-labelledby="ph"><div class="panel">
 <h2 id="ph">Your reading plan</h2><p class="sub">Choose how long you want to take to read the whole Bible.</p>
 <div class="chips col" id="planOpts"></div>
@@ -243,7 +252,7 @@ try{S={...S,...JSON.parse(localStorage.getItem("selah")||"{}")}}catch(e){}
 if(S.moods.some(m=>typeof m!=="string"))S.moods=[];
 if(!LNAME[S.lang])S.lang="en";if(S.lang2&&!LNAME[S.lang2])S.lang2="";
 if(!S.days.includes(today)){S.days.push(today);S.days=S.days.slice(-400)}
-const save=()=>{try{localStorage.setItem("selah",JSON.stringify(S))}catch(e){}};save();
+const save=()=>{S.savedAt=Date.now();try{localStorage.setItem("selah",JSON.stringify(S))}catch(e){}try{syncSoon()}catch(e){}};save();
 const txtL=(v,l)=>FT[l][v.id][1], rfL=(v,l)=>FT[l][v.id][0]+(l==="en"?" (KJV)":"");
 const txt=v=>txtL(v,S.lang), rf=v=>rfL(v,S.lang);
 const second=()=>S.lang2&&S.lang2!==S.lang?S.lang2:"";
@@ -598,6 +607,7 @@ function renderMe(){
  const st=streak(),ap=activePacks();
  const opts=V.filter(v=>!v.pack).map(v=>`<option value="${v.id}">${esc(v.r)}</option>`).join("");
  $("#tMe").innerHTML=`<h2>Me</h2>
+ <div class="box" id="acctBox" hidden></div>
  <div class="row2" style="margin:6px 0 14px"><button class="wide" id="meInv">Share this app with friends</button></div>
  <div class="box" style="display:flex;gap:16px;align-items:center"><div style="font:600 52px/1 Literata,serif;color:var(--acc)">${st}</div><div><b>day${st===1?"":"s"} in the Word</b><p class="small" style="margin:2px 0 0">Open the app each day to keep your streak.</p></div></div>
  <div class="box">${MILES.map(([n,t,s])=>`<div style="display:flex;gap:12px;align-items:center;padding:8px 0;opacity:${st>=n?1:.55}"><span style="flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:${st>=n?"var(--acc)":"#ffffff14"};color:${st>=n?"#1a1405":"#fff"}">${n}</span><span><b>${esc(t)}</b><span class="small" style="display:block;margin:0">${st>=n?"Unlocked · ":`${n-st} days to go · `}${esc(s)}</span></span></div>`).join("")}</div>
@@ -612,7 +622,7 @@ function renderMe(){
  <p class="small" style="margin-top:20px">Every verse comes word for word from published Bibles: English King James Version; Tamil, Telugu, Kannada and Malayalam traditional Bible Society texts. Music: originals, generated in the app.</p>`;
  $("#howBtn").onclick=showIntro;$("#meInv").onclick=openInvite;
  $("#l2sel").onchange=e=>{S.lang2=e.target.value;save();f.querySelectorAll(".card").forEach(fill);$("#reader").innerHTML="";tail=null;toast(S.lang2?"Bilingual cards on":"Bilingual cards off")};
- renderNotif();renderOffline();renderInstall();
+ renderNotif();renderOffline();renderInstall();renderAccount();
  Object.keys(PACKS).forEach(k=>$("#pk-"+k).onclick=()=>{const cur=activePacks();S.packs=Object.fromEntries(Object.keys(PACKS).map(x=>[x,x===k?!cur.includes(k):cur.includes(x)]));save();renderMe();rebuild(true)});
  const cb=$("#churchBox");
  if(S.church){const v=V[S.church.vid]||V[0],link=location.href.split("#")[0].split("?")[0];
@@ -667,6 +677,44 @@ $("#invShare").onclick=async()=>{try{if(navigator.share){await navigator.share({
 $("#invCopy").onclick=async()=>{try{await navigator.clipboard.writeText(APP_URL);toast("Link copied")}catch(e){toast("Press and hold the link above to copy it")}};
 $("#invMsg").onclick=async()=>{try{await navigator.clipboard.writeText(INVITE());toast("Invite message copied")}catch(e){toast("Copy isn't allowed here")}};
 function inviteCard(){const el=document.createElement("section");el.className="card invc";el.innerHTML=`<p class="ikick" style="margin:0 0 10px">Pass it on</p><p class="v" style="font-family:Literata,serif">Know someone who needs a verse today?</p><p style="margin:14px 0 22px;color:#ffffffd9">Share The Bible (South Indian Version) with family and friends.</p><button class="wide" style="flex:none;max-width:260px" data-inv>Share the app</button>`;return el}
+/* ---------- accounts: sign in and sync progress ---------- */
+const AUTH_ON=CLOUD&&!IN_CLAUDE;let sbc=null,user=null,syncT=0,pulling=false,lastSync=0;
+const SYNC_KEYS=["moods","moodDate","liked","lang","lang2","days","journal","remind","packs","church","vr","log","notes","plan","pos","introSeen","prayed","reported","wall"];
+function pickState(){const o={};for(const k of SYNC_KEYS)o[k]=S[k];o.savedAt=S.savedAt||Date.now();return o}
+function mergeState(r){if(!r)return;const newer=(r.savedAt||0)>(S.savedAt||0),uni=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
+ S.liked=uni(S.liked,r.liked);S.days=uni(S.days,r.days).sort();S.prayed=uni(S.prayed,r.prayed);S.reported=uni(S.reported,r.reported);
+ const nm=new Map();for(const n of [...(r.notes||[]),...(S.notes||[])])nm.set(n.id,{...(nm.get(n.id)||{}),...n});S.notes=[...nm.values()].sort((a,b)=>a.id-b.id);
+ const wm=new Map();for(const w of [...(r.wall||[]),...(S.wall||[])])wm.set(w.id,w);S.wall=[...wm.values()];
+ S.vr={...(S.vr||{})};for(const[k,v]of Object.entries(r.vr||{}))S.vr[k]=Math.max(S.vr[k]||0,v);
+ S.log={...(S.log||{})};for(const[k,v]of Object.entries(r.log||{}))S.log[k]=Math.max(S.log[k]||0,v);
+ S.journal={...(r.journal||{}),...(S.journal||{})};
+ for(const k of ["moods","moodDate","lang","lang2","remind","packs","church","plan","pos","introSeen"]){if(r[k]===undefined)continue;const cur=S[k];if(newer||cur===null||cur===undefined||cur===""||(Array.isArray(cur)&&!cur.length))S[k]=r[k]}
+ S.savedAt=Math.max(S.savedAt||0,r.savedAt||0)}
+async function pushState(){if(!user||!sbc)return;try{const m=user.user_metadata||{};const{error}=await sbc.from("user_state").upsert({user_id:user.id,email:user.email||null,name:m.full_name||m.name||null,data:pickState(),lang:S.lang,streak:streak(),verses_read:readCount(),notes_count:(S.notes||[]).length,last_active:new Date().toISOString(),updated_at:new Date().toISOString()});if(!error){lastSync=Date.now();if(curTab==="me")renderAccount()}}catch(e){}}
+function syncSoon(){if(!user||pulling)return;clearTimeout(syncT);syncT=setTimeout(pushState,2500)}
+async function pullState(){if(!user||!sbc)return;pulling=true;try{const{data}=await sbc.from("user_state").select("data").eq("user_id",user.id).maybeSingle();if(data&&data.data){mergeState(data.data);try{localStorage.setItem("selah",JSON.stringify(S))}catch(e){}applyLang();moodLabel();rebuild(true);if(curTab!=="feed")tab(curTab)}}catch(e){}pulling=false;pushState()}
+function initAuth(){if(!AUTH_ON)return;const s=document.createElement("script");s.src="vendor/supabase.js";
+ s.onload=async()=>{try{sbc=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce",storageKey:"bible-auth"}});
+  sbc.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;if(user&&(!was||was.id!==user.id)){setTimeout(pullState,0);if(ev==="SIGNED_IN"){$("#authSheet").classList.remove("on");toast("Signed in. Your progress is now saved");if(authThen){const f=authThen;authThen=null;f()}}}if(curTab==="me")renderAccount()});
+  const{data}=await sbc.auth.getSession();user=data.session?data.session.user:null;if(user)pullState();if(curTab==="me")renderAccount()}catch(e){}};
+ document.head.append(s)}
+let authThen=null;
+function openAuth(then){if(!AUTH_ON||!sbc){then&&then();return}authThen=then||null;$("#authEmailStep").hidden=false;$("#authCodeStep").hidden=true;$("#authSheet").classList.add("on")}
+const needOk=()=>{if($("#authOk").checked)return true;toast("Please tick the box to agree first");return false};
+$("#authG").onclick=async()=>{if(!needOk()||!sbc)return;try{const{error}=await sbc.auth.signInWithOAuth({provider:"google",options:{redirectTo:APP_URL}});if(error)throw error}catch(e){toast("Google sign-in isn't available yet. Try email")}};
+$("#authSend").onclick=async()=>{if(!needOk()||!sbc)return;const em=$("#authEmail").value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return toast("Enter a valid email address");$("#authSend").disabled=true;
+ try{const{error}=await sbc.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:APP_URL}});if(error)throw error;$("#authEmailStep").hidden=true;$("#authCodeStep").hidden=false;$("#authSentTo").textContent="We sent a sign-in code to "+em+". Check your inbox (and spam), then type it here.";setTimeout(()=>$("#authCode").focus(),50)}
+ catch(e){toast(/rate|limit/i.test(e.message||"")?"Too many sign-in emails right now. Try again in a little while":"Couldn't send the email. Check the address and try again")}$("#authSend").disabled=false};
+$("#authVerify").onclick=async()=>{const em=$("#authEmail").value.trim(),code=$("#authCode").value.replace(/\D/g,"");if(code.length<6)return toast("Enter the code from the email");$("#authVerify").disabled=true;
+ try{const{error}=await sbc.auth.verifyOtp({email:em,token:code,type:"email"});if(error)throw error}catch(e){toast("That code didn't work. Check it, or send a new one")}$("#authVerify").disabled=false};
+$("#authBack").onclick=()=>{$("#authEmailStep").hidden=false;$("#authCodeStep").hidden=true};
+$("#authLater").onclick=()=>{$("#authSheet").classList.remove("on");if(authThen){const f=authThen;authThen=null;f()}};
+function renderAccount(){const b=$("#acctBox");if(!b)return;if(!AUTH_ON){b.hidden=true;return}b.hidden=false;
+ if(user){const m=user.user_metadata||{};b.innerHTML=`<b>Signed in${m.full_name?" as "+esc(m.full_name):""}</b><p class="small" style="margin:2px 0 0">${esc(user.email||"")}</p><p class="small">Your reading plan, notes, prayer points, likes and streak are saved to your account${lastSync?" · last saved "+new Date(lastSync).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):""}. Sign in on another phone to carry on there.</p><div class="row2" style="margin-top:10px"><button class="wide sec" id="acOut">Sign out</button><button class="wide sec" id="acDel">Delete my account</button></div>`;
+  $("#acOut").onclick=async()=>{await pushState();await sbc.auth.signOut();user=null;renderAccount();toast("Signed out. Your progress stays on this phone too")};
+  $("#acDel").onclick=async()=>{if(!acDel.armed){acDel.armed=true;toast("Tap again to permanently delete your account and saved data");setTimeout(()=>acDel.armed=false,5000);return}try{const{error}=await sbc.rpc("delete_me");if(error)throw error;await sbc.auth.signOut();user=null;renderAccount();toast("Your account and saved data were deleted")}catch(e){toast("Couldn't delete right now. Try again")}}}
+ else{b.innerHTML=`<b>Save your progress</b><p class="small" style="margin:2px 0 10px">Sign in with Google or email so you never lose your place, and carry on from any phone.</p><div class="row2"><button class="wide" id="acIn">Sign in</button></div>`;$("#acIn").onclick=()=>openAuth()}}
+const acDel={armed:false};
 /* ---------- welcome slides ---------- */
 const iScenes=[["dawn",.31],["eagles",.62],["lake",.17]].map(([k,s])=>makeScene(k,s));let iOn=false,iIdx=0,iT0=performance.now();
 function iDraw(now){if(!iOn)return;document.querySelectorAll(".islide canvas").forEach((cv,i)=>{if(Math.abs(i-iIdx)>1)return;const r=sizeCanvas(cv),x=cv.getContext("2d");x.setTransform(r,0,0,r,0,0);iScenes[i](x,cv.clientWidth,cv.clientHeight,(now-iT0)/1000+i*7)});if(!reduce)requestAnimationFrame(iDraw)}
@@ -676,7 +724,7 @@ function iGo(i){const tr=$("#iTrack");tr.scrollTo({left:i*tr.clientWidth,behavio
 $("#iTrack").addEventListener("scroll",()=>{const tr=$("#iTrack"),i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==iIdx){iIdx=i;iUI()}},{passive:true});
 function iUI(){document.querySelectorAll("#iDots i").forEach((d,i)=>d.classList.toggle("on",i===iIdx));$("#iNext").textContent=iIdx===2?"Get started":"Next";$("#iSkip").style.visibility=iIdx===2?"hidden":"visible"}
 function showIntro(){iOn=true;iIdx=0;iLang();$("#intro").hidden=false;$("#iTrack").scrollLeft=0;iUI();requestAnimationFrame(iDraw)}
-function closeIntro(){iOn=false;$("#intro").hidden=true;S.introSeen=true;save();if(S.moodDate!==today)openMood()}
+function closeIntro(){iOn=false;$("#intro").hidden=true;S.introSeen=true;save();const next=()=>{if(S.moodDate!==today)openMood()};if(AUTH_ON&&sbc&&!user&&!S.authAsked){S.authAsked=true;save();openAuth(next)}else next()}
 $("#iNext").onclick=()=>{if(iIdx<2)iGo(iIdx+1);else closeIntro()};$("#iSkip").onclick=closeIntro;
 document.addEventListener("keydown",e=>{if(!iOn)return;if(e.key==="ArrowRight")iGo(Math.min(2,iIdx+1));if(e.key==="ArrowLeft")iGo(Math.max(0,iIdx-1));if(e.key==="Escape")closeIntro()});
 /* ---------- read the whole Bible, Genesis to Revelation ---------- */
@@ -787,7 +835,7 @@ function openLang(){const c=$("#langChips");c.innerHTML="";for(const [k,n,en] of
  $("#langSheet").classList.add("on")}
 $("#langBtn").onclick=openLang;
 document.querySelectorAll(".sheet").forEach(s=>s.addEventListener("click",e=>{if(e.target===s&&s.id!=="moodSheet"){s.classList.remove("on");if(s.id==="shareSheet")$("#reelVid").pause()}}));
-applyLang();moodLabel();musUI();addRound();refreshChurch();
+applyLang();moodLabel();musUI();addRound();refreshChurch();initAuth();
 if(!S.introSeen)showIntro();else if(S.moodDate!==today)openMood();
 }
 </script>
