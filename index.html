@@ -63,7 +63,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 <main id="feed" aria-label="Verse feed"></main>
 <style>
-#nav{position:absolute;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(#0000,#000d 35%);padding:14px 4px max(8px,env(safe-area-inset-bottom))}
+#nav{position:absolute;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(6,1fr);background:linear-gradient(#0000,#000d 35%);padding:14px 4px max(8px,env(safe-area-inset-bottom))}
 #nav button{display:grid;justify-items:center;gap:2px;min-height:52px;font-size:12px;font-weight:600;color:#ffffffa6}
 #nav button[aria-current=page]{color:#fff}#nav svg{width:24px;height:24px}
 .tabp{position:absolute;inset:0;z-index:7;background:#0e0e11;overflow-y:auto;padding:76px 18px 110px;display:none}
@@ -76,6 +76,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 <section class="tabp" id="tBible" aria-label="Read the Bible"><div id="rTop"></div><div id="rbar"><div class="prog" style="margin:0"><i></i></div><span></span></div><button class="wide sec" id="rPrev" hidden style="margin-top:16px;width:100%">Previous chapter</button><div id="reader"></div><div class="box" id="rEnd" hidden style="text-align:center;margin-top:30px"><b style="font:600 24px Literata,serif">You've reached Revelation 22:21</b><p class="small">The end of the Bible. Well done.</p></div></section>
 <button id="penBtn" hidden aria-label="Write a prayer point or note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Write</button>
+<section class="tabp" id="tStories" aria-label="Bible stories"></section>
+<div id="storyPlayer" hidden><main id="sfeed" aria-label="Story player"></main><button id="sClose" aria-label="Close story"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <section class="tabp" id="tWall" aria-label="Prayer wall"></section>
 <section class="tabp" id="tJournal" aria-label="Journal"></section>
 <section class="tabp" id="tMe" aria-label="Me"></section>
@@ -152,6 +154,29 @@ textarea{min-height:90px;resize:vertical}
 .cgrid button{min-height:44px;border-radius:10px;background:#ffffff12;border:1px solid var(--line);font-weight:600}
 .cgrid button.done{background:var(--acc);color:#1a1405}
 .panel{max-height:86%!important;padding-bottom:max(26px,env(safe-area-inset-bottom))!important}
+.storyc{padding-top:104px}
+.sbars{position:absolute!important;top:66px;left:14px;right:14px;display:flex;gap:4px;z-index:2}
+.sbars i{flex:1;height:3px;border-radius:3px;background:#ffffff40;overflow:hidden}.sbars b{display:block;height:100%;width:0;background:#fff}
+.skick{position:relative;font-size:13px;font-weight:700;color:var(--acc);margin:0 0 6px;text-shadow:0 1px 6px #000a}
+.stitle{position:relative;font:600 18px/1.25 Literata,serif;margin:0 0 18px;opacity:.92;text-shadow:0 1px 8px #000a}
+.sl{position:relative;font:600 clamp(23px,6.6vw,31px)/1.32 Literata,serif;margin:0;text-wrap:pretty;text-shadow:0 2px 16px #000c}
+.sl.in{animation:slIn .6s ease both}@keyframes slIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sv{position:relative;font:500 clamp(14px,3.9vw,16px)/1.55 var(--vf);margin:18px 0 0;opacity:.88;text-shadow:0 1px 8px #000c;border-left:3px solid var(--acc);padding-left:12px}
+.storyc.long .sv{font-size:13.5px}
+.sref{position:relative;margin-top:8px;font-weight:700;font-size:13px;opacity:.9;padding-left:15px}
+.snext{position:absolute!important;bottom:100px;left:24px;right:80px;font-weight:700;font-size:14px;color:var(--acc);text-shadow:0 1px 6px #000c}
+.storyc.speaking .slsn{color:var(--acc)}
+#storyPlayer{position:absolute;inset:0;z-index:15;background:#000}
+#sfeed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+#sfeed .storyc{padding-top:104px}
+#sfeed .send{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:radial-gradient(circle at 30% 30%,#3a2a10,#0b0b0d 70%)}
+#sClose{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;background:#0007;display:grid;place-items:center}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stile{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/3.8;text-align:left;background:#222;border:1px solid var(--line)}
+.stile canvas{position:absolute;inset:0;width:100%;height:100%}
+.stx{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;background:linear-gradient(#0000,#000d);display:grid;gap:2px}
+.stx b{font:600 17px/1.2 Literata,serif}.stx small{font-size:12px;opacity:.85}
+.scont{display:grid;gap:2px;width:100%;text-align:left;margin-bottom:16px}.scont b{font:600 19px/1.25 Literata,serif}
 </style>
 <div class="sheet" id="moodSheet" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="panel">
 <h2 id="mh">How are you feeling today?</h2><p class="sub">Pick up to 3. Your verses and music for today will follow this.</p>
@@ -437,7 +462,7 @@ const IC={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width
  send:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M21.5 3.5 10.5 13.5M21.5 3.5l-6.8 17-4.2-7-7-4.2z"/></svg>',
  ear:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>'};
 const scenes=new WeakMap();
-function fill(el){const v=V[+el.dataset.id],tx=txt(v),l2=second();const p=el.querySelector(".v");p.dataset.l=S.lang;p.textContent=tx;el.querySelector(".ref").textContent=rf(v)+(l2?" · "+rfL(v,l2).replace(" (KJV)",""):"");
+function fill(el){if(el.classList.contains("storyc"))return storySlide(el);if(el.dataset.id===undefined)return;const v=V[+el.dataset.id],tx=txt(v),l2=second();const p=el.querySelector(".v");p.dataset.l=S.lang;p.textContent=tx;el.querySelector(".ref").textContent=rf(v)+(l2?" · "+rfL(v,l2).replace(" (KJV)",""):"");
  let s2=el.querySelector(".v2");if(l2){if(!s2){s2=document.createElement("p");s2.className="v2";p.after(s2)}s2.dataset.l=l2;s2.textContent=txtL(v,l2)}else if(s2)s2.remove();
  el.classList.toggle("long",tx.length+(l2?txtL(v,l2).length:0)>(S.lang!=="en"||l2?190:230))}
 function card(v,banner){
@@ -453,6 +478,7 @@ function addRound(){
  const out=[];if(round===0&&S.church){const cv=V[S.church.vid];if(cv)out.push([cv,"Verse of the week · "+S.church.name])}
  list.forEach((v,i)=>{out.push([v]);if(i%3===1){const fv=festPick();if(fv)out.push([fv])}});
  out.forEach(([v,b],i)=>{const c=card(v,b);if(round===0&&i===0){const h=document.createElement("div");h.className="hint";h.textContent="Swipe up for more · double-tap to like";c.append(h);if(!M.ctx&&S.sound){const s=document.createElement("button");s.className="sndHint";s.textContent="Tap for music";c.append(s)}}f.append(c);vis.observe(c);act.observe(c)});
+ storyFeedParts().forEach(c=>{f.append(c);vis.observe(c);act.observe(c)});
  if(round===1){const ic=inviteCard();f.append(ic);act.observe(ic)}
  round++;if(shown.size>=NB)shown=new Set();
 }
@@ -460,7 +486,7 @@ let activeCard=null;
 function sizeCanvas(cv){const r=Math.min(devicePixelRatio||1,1.5),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}return r}
 function paint(el,now){const sc=scenes.get(el);if(!sc)return;const cv=el.querySelector("canvas"),r=sizeCanvas(cv),x=cv.getContext("2d");x.setTransform(r,0,0,r,0,0);sc.draw(x,cv.clientWidth,cv.clientHeight,(now-sc.t0)/1000)}
 const vis=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)paint(e.target,performance.now())},{rootMargin:"100% 0px"});
-const act=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){activeCard=e.target;playFor(activeCard);const cs=f.querySelectorAll(".card");if([...cs].indexOf(activeCard)>=cs.length-3)addRound()}},{threshold:[.6]});
+const act=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){activeCard=e.target;playFor(activeCard);storyFocus(activeCard);const cs=f.querySelectorAll(".card");if([...cs].indexOf(activeCard)>=cs.length-3)addRound()}},{threshold:[.6]});
 (function loop(now){if(activeCard&&!reduce&&!document.hidden&&curTab==="feed")paint(activeCard,now);requestAnimationFrame(loop)})(performance.now());
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2000)}
 function toggleLike(el,force){const id=+el.dataset.id,on=S.liked.includes(id);if(on&&force)return;S.liked=on?S.liked.filter(x=>x!==id):[...S.liked,id];el.classList.toggle("liked",!on);save();if(!on)toast("Liked. You'll see more like this.")}
@@ -477,7 +503,7 @@ f.addEventListener("click",e=>{
  const c=e.target.closest(".card");if(!c)return;
  if(e.target.closest(".sndHint"))return;
  if(e.target.closest("[data-inv]"))return openInvite();
- if(c.classList.contains("invc"))return;
+ if(c.classList.contains("invc"))return;if(c.classList.contains("storyc"))return storyTap(c,e);
  if(e.target.closest(".hb"))return toggleLike(c);
  if(e.target.closest(".lsn"))return speak(c);
  if(e.target.closest(".sb"))return openShare(c);
@@ -553,13 +579,13 @@ $("#shareClose").onclick=()=>{$("#shareSheet").classList.remove("on");$("#reelVi
 $("#copyV").onclick=async()=>{try{await navigator.clipboard.writeText(msgText());toast("Copied. Paste it anywhere")}catch(e){toast("Copy isn't allowed here")}};
 
 /* ---------- tabs: wall, journal, me ---------- */
-const NAV=[["feed","Verses",'<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/>'],["bible","Bible",'<path d="M4 4.5C6.5 3 9.5 3 12 5c2.5-2 5.5-2 8-.5v14c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 5v14.5"/>'],["wall","Prayer wall",'<path d="M12 21c-4-3-8-6.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 4.5-4 8-8 11z"/>'],["journal","Journal",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>'],["me","Me",'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>']];
+const NAV=[["feed","Verses",'<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/>'],["bible","Bible",'<path d="M4 4.5C6.5 3 9.5 3 12 5c2.5-2 5.5-2 8-.5v14c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 5v14.5"/>'],["stories","Stories",'<path d="M5 3.5h14v17H5z"/><path d="M10 9l5 3-5 3z"/>'],["wall","Prayer",'<path d="M12 21c-4-3-8-6.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 4.5-4 8-8 11z"/>'],["journal","Journal",'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>'],["me","Me",'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>']];
 let curTab="feed";
 $("#nav").innerHTML=NAV.map(([k,n,p])=>`<button data-t="${k}" aria-current="${k==="feed"?"page":"false"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${n}</button>`).join("");
 $("#nav").onclick=e=>{const b=e.target.closest("[data-t]");if(b)tab(b.dataset.t)};
 function tab(t){curTab=t;document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===t?"page":"false"));
- for(const [k,id] of [["bible","#tBible"],["wall","#tWall"],["journal","#tJournal"],["me","#tMe"]]){$(id).classList.toggle("on",k===t)}$("#penBtn").hidden=t!=="bible";
- if(t==="bible")renderBible();if(t==="wall")renderWall();if(t==="journal")renderJournal();if(t==="me")renderMe()}
+ for(const [k,id] of [["bible","#tBible"],["stories","#tStories"],["wall","#tWall"],["journal","#tJournal"],["me","#tMe"]]){$(id).classList.toggle("on",k===t)}$("#penBtn").hidden=t!=="bible";
+ if(t==="bible")renderBible();if(t==="stories")renderStories();if(t==="wall")renderWall();if(t==="journal")renderJournal();if(t==="me")renderMe()}
 /* ---------- shared online features (Supabase) ---------- */
 const CFG=window.SELAH_CONFIG||{},CLOUD=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_KEY);
 async function sb(path,opt={}){const r=await fetch(CFG.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/"+path,{...opt,headers:{apikey:CFG.SUPABASE_KEY,"Content-Type":"application/json",...(opt.headers||{})}});if(!r.ok)throw new Error("HTTP "+r.status);const t=await r.text();return t?JSON.parse(t):null}
@@ -681,7 +707,7 @@ $("#invMsg").onclick=async()=>{try{await navigator.clipboard.writeText(INVITE())
 function inviteCard(){const el=document.createElement("section");el.className="card invc";el.innerHTML=`<p class="ikick" style="margin:0 0 10px">Pass it on</p><p class="v" style="font-family:Literata,serif">Know someone who needs a verse today?</p><p style="margin:14px 0 22px;color:#ffffffd9">Share The Bible (South Indian Version) with family and friends.</p><button class="wide" style="flex:none;max-width:260px" data-inv>Share the app</button>`;return el}
 /* ---------- accounts: sign in and sync progress ---------- */
 const AUTH_ON=CLOUD&&!IN_CLAUDE;let sbc=null,user=null,syncT=0,pulling=false,lastSync=0;
-const SYNC_KEYS=["moods","moodDate","liked","lang","lang2","days","journal","remind","packs","church","vr","log","notes","plan","pos","introSeen","prayed","reported","wall"];
+const SYNC_KEYS=["moods","moodDate","liked","lang","lang2","days","journal","remind","packs","church","vr","log","notes","plan","pos","introSeen","prayed","reported","wall","stories","storyLast"];
 function pickState(){const o={};for(const k of SYNC_KEYS)o[k]=S[k];o.savedAt=S.savedAt||Date.now();return o}
 function mergeState(r){if(!r)return;const newer=(r.savedAt||0)>(S.savedAt||0),uni=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
  S.liked=uni(S.liked,r.liked);S.days=uni(S.days,r.days).sort();S.prayed=uni(S.prayed,r.prayed);S.reported=uni(S.reported,r.reported);
@@ -690,7 +716,8 @@ function mergeState(r){if(!r)return;const newer=(r.savedAt||0)>(S.savedAt||0),un
  S.vr={...(S.vr||{})};for(const[k,v]of Object.entries(r.vr||{}))S.vr[k]=Math.max(S.vr[k]||0,v);
  S.log={...(S.log||{})};for(const[k,v]of Object.entries(r.log||{}))S.log[k]=Math.max(S.log[k]||0,v);
  S.journal={...(r.journal||{}),...(S.journal||{})};
- for(const k of ["moods","moodDate","lang","lang2","remind","packs","church","plan","pos","introSeen"]){if(r[k]===undefined)continue;const cur=S[k];if(newer||cur===null||cur===undefined||cur===""||(Array.isArray(cur)&&!cur.length))S[k]=r[k]}
+ S.stories={...(S.stories||{})};for(const[k,v]of Object.entries(r.stories||{}))S.stories[k]=Math.max(S.stories[k]||0,v);
+ for(const k of ["moods","moodDate","lang","lang2","remind","packs","church","plan","pos","introSeen","storyLast"]){if(r[k]===undefined)continue;const cur=S[k];if(newer||cur===null||cur===undefined||cur===""||(Array.isArray(cur)&&!cur.length))S[k]=r[k]}
  S.savedAt=Math.max(S.savedAt||0,r.savedAt||0)}
 async function pushState(){if(!user||!sbc)return;try{const m=user.user_metadata||{};const{error}=await sbc.from("user_state").upsert({user_id:user.id,email:user.email||null,name:m.full_name||m.name||null,data:pickState(),lang:S.lang,streak:streak(),verses_read:readCount(),notes_count:(S.notes||[]).length,last_active:new Date().toISOString(),updated_at:new Date().toISOString()});if(!error){lastSync=Date.now();if(curTab==="me")renderAccount()}}catch(e){}}
 function syncSoon(){if(!user||pulling)return;clearTimeout(syncT);syncT=setTimeout(pushState,2500)}
@@ -821,6 +848,114 @@ function bindNotes(root){root.querySelectorAll("[data-f]").forEach(b=>b.onclick=
  root.querySelectorAll("[data-ans]").forEach(b=>b.onclick=()=>{const n=S.notes.find(x=>x.id==b.dataset.ans);n.ans=!n.ans;save();renderJournal()});
  root.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.notes=S.notes.filter(x=>x.id!=b.dataset.del);save();renderJournal();toast("Deleted")});
  root.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const n=S.notes.find(x=>x.id==b.dataset.open);openReader({b:n.b,c:n.c,v:n.v})})}
+
+
+/* ---------- Bible stories ---------- */
+const STORIES=[{"id":"creation","t":"Creation","sub":"How God made everything","sc":"dawn","parts":[{"t":"In the beginning","sc":"stars","m":"peace","c":[["Before anything existed, there was God.","0.1.1"],["The earth was empty and dark, and God's Spirit moved over the waters.","0.1.2"],["God spoke: \"Let there be light.\" And there was light.","0.1.3"],["God gathered the waters together and let the dry land appear.","0.1.9"],["He set the sun, the moon and the stars in the sky.","0.1.16"]]},{"t":"Very good","sc":"meadow","m":"joy","c":[["God filled the seas with fish and the skies with birds.","0.1.21"],["He made animals of every kind.","0.1.25"],["Then God made people in His own image, man and woman.","0.1.27"],["He looked at all He had made, and it was very good.","0.1.31"],["On the seventh day God rested, and He blessed that day.","0.2.3"]]}]},{"id":"noah","t":"Noah and the Ark","sub":"A flood, a boat and a promise","sc":"rain","parts":[{"t":"A man who walked with God","sc":"path","m":"guidance","c":[["The world had become so wicked that it grieved God's heart.","0.6.6"],["But Noah found grace in the eyes of the LORD.","0.6.8"],["God told Noah to build a huge ark of wood.","0.6.14"],["Noah did everything just as God commanded him.","0.6.22"],["The animals came to Noah, two by two, into the ark.","0.7.9"]]},{"t":"The flood","sc":"rain","m":"fear","c":[["Then the LORD shut Noah in.","0.7.16"],["Rain fell for forty days and forty nights.","0.7.12"],["The waters rose until even the high mountains were covered.","0.7.19"],["But God remembered Noah and every animal in the ark.","0.8.1"],["The ark came to rest on the mountains of Ararat.","0.8.4"]]},{"t":"The rainbow","sc":"dawn","m":"hope","c":[["Noah sent out a dove, and it came back with an olive leaf.","0.8.11"],["God said: \"Come out of the ark.\"","0.8.16"],["Noah built an altar and worshipped the LORD.","0.8.20"],["God promised never again to destroy the earth with a flood.","0.9.11"],["He set His rainbow in the clouds as the sign of His promise.","0.9.13"]]}]},{"id":"abraham","t":"Abraham","sub":"The friend of God","sc":"stars","parts":[{"t":"Go to a new land","sc":"path","m":"purpose","c":[["God told Abram to leave home for a land He would show him.","0.12.1"],["\"Through you all the families of the earth will be blessed.\"","0.12.3"],["So Abram went, just as the LORD had told him.","0.12.4"],["God said: \"Look at the stars. Can you count them? So shall your family be.\"","0.15.5"],["Abram believed the LORD, and God counted it as righteousness.","0.15.6"]]},{"t":"A promised son","sc":"desert","m":"joy","c":[["Abraham and Sarah grew very old, and they had no child.","0.18.11"],["God asked: \"Is anything too hard for the LORD?\"","0.18.14"],["Just as God promised, Sarah had a son.","0.21.2"],["Abraham named him Isaac.","0.21.3"],["Sarah said: \"God has made me laugh.\"","0.21.6"]]},{"t":"God will provide","sc":"dawn","m":"strength","c":[["God tested Abraham: \"Take Isaac, and offer him on a mountain I will show you.\"","0.22.2"],["As they climbed, Isaac asked: \"Where is the lamb?\"","0.22.7"],["Abraham answered: \"God will provide Himself a lamb.\"","0.22.8"],["The angel of the LORD called out: \"Do not harm the boy.\"","0.22.12"],["Abraham saw a ram caught in a bush and offered it instead.","0.22.13"],["He named that place \"The LORD will provide.\"","0.22.14"]]}]},{"id":"joseph","t":"Joseph","sub":"From the pit to the palace","sc":"desert","parts":[{"t":"The special coat","sc":"meadow","m":"love","c":[["Jacob loved his son Joseph, and gave him a coat of many colours.","0.37.3"],["His brothers saw it, and they hated him.","0.37.4"],["Joseph dreamed that his brothers' bundles of grain bowed down to his.","0.37.7"],["His brothers hated him even more.","0.37.8"]]},{"t":"Sold as a slave","sc":"desert","m":"lonely","c":[["The brothers threw Joseph into an empty pit.","0.37.24"],["They sold him to traders for twenty pieces of silver.","0.37.28"],["Joseph was taken to Egypt as a slave.","0.39.1"],["But the LORD was with Joseph.","0.39.2"],["Even in prison, the LORD was with him and showed him kindness.","0.39.21"]]},{"t":"Pharaoh's dreams","sc":"stars","m":"guidance","c":[["Pharaoh had dreams that no one could explain.","0.41.8"],["Joseph said: \"It is not in me. God will give Pharaoh an answer.\"","0.41.16"],["Seven years of plenty were coming, and after them seven years of famine.","0.41.30"],["Pharaoh put Joseph in charge of all the land of Egypt.","0.41.41"]]},{"t":"Forgiven","sc":"dawn","m":"forgiveness","c":[["The famine came, and Joseph's brothers went to Egypt to buy food.","0.42.3"],["They bowed down before him, not knowing who he was.","0.42.6"],["Joseph said: \"I am Joseph your brother, whom you sold into Egypt.\"","0.45.4"],["\"You meant evil against me, but God meant it for good.\"","0.50.20"],["Joseph comforted them and spoke kindly to them.","0.50.21"]]}]},{"id":"moses","t":"Moses","sub":"Out of Egypt","sc":"embers","parts":[{"t":"The baby in the basket","sc":"lake","m":"comfort","c":[["In Egypt, God's people were made slaves.","1.1.13"],["A mother hid her baby boy in a basket among the reeds by the river.","1.2.3"],["Pharaoh's daughter found the crying baby and felt sorry for him.","1.2.6"],["She named him Moses, because she drew him out of the water.","1.2.10"]]},{"t":"The burning bush","sc":"embers","m":"purpose","c":[["Moses saw a bush on fire, yet it did not burn up.","1.3.2"],["God called: \"Take off your shoes, for this is holy ground.\"","1.3.5"],["\"I have seen the suffering of My people, and I have heard their cry.\"","1.3.7"],["Moses asked: \"Who am I, that I should go to Pharaoh?\"","1.3.11"],["God said: \"Certainly I will be with you.\"","1.3.12"]]},{"t":"Let My people go","sc":"desert","m":"strength","c":[["Moses told Pharaoh: \"The LORD says, let My people go.\"","1.5.1"],["But Pharaoh's heart was hard, and he would not listen.","1.7.13"],["On the night of the Passover, the blood on the doors kept God's people safe.","1.12.13"],["At last Pharaoh said: \"Go!\"","1.12.31"]]},{"t":"Through the sea","sc":"lake","m":"fear","c":[["Then Pharaoh chased them with his chariots and his army.","1.14.9"],["Moses said: \"The LORD will fight for you.\"","1.14.14"],["Moses stretched out his hand, and God parted the sea.","1.14.21"],["God's people walked through the sea on dry ground.","1.14.22"],["Miriam took a tambourine, and all the women danced with her.","1.15.20"]]}]},{"id":"david","t":"David and Goliath","sub":"A shepherd boy and a giant","sc":"meadow","parts":[{"t":"The shepherd boy","sc":"meadow","m":"purpose","c":[["God sent Samuel to anoint a new king from Jesse's sons.","8.16.1"],["\"People look at the outside, but the LORD looks at the heart.\"","8.16.7"],["The youngest son, David, was out looking after the sheep.","8.16.11"],["Samuel anointed David, and the Spirit of the LORD came upon him.","8.16.13"]]},{"t":"The giant","sc":"desert","m":"fear","c":[["A giant named Goliath shouted: \"I defy the armies of Israel!\"","8.17.10"],["King Saul and all his soldiers were terrified.","8.17.11"],["David said: \"Let no one lose heart. I will go and fight him.\"","8.17.32"],["\"The LORD who saved me from the lion and the bear will save me from him.\"","8.17.37"]]},{"t":"The battle is the LORD's","sc":"dawn","m":"strength","c":[["David chose five smooth stones from the stream.","8.17.40"],["\"You come with a sword, but I come in the name of the LORD.\"","8.17.45"],["\"The battle is the LORD's.\"","8.17.47"],["David slung one stone, and Goliath fell to the ground.","8.17.49"]]}]},{"id":"daniel","t":"Daniel","sub":"Brave in the lions' den","sc":"stars","parts":[{"t":"Faithful in prayer","sc":"path","m":"guidance","c":[["Daniel served the king of Babylon with an excellent spirit.","26.6.3"],["Jealous leaders tried, but could find nothing wrong in him.","26.6.4"],["They tricked the king into a law: pray to no one but the king for thirty days.","26.6.7"],["Daniel still knelt by his open window and prayed to God three times a day.","26.6.10"]]},{"t":"The lions' den","sc":"embers","m":"fear","c":[["Daniel was thrown into the lions' den. The king said: \"Your God will rescue you.\"","26.6.16"],["That night the king could not sleep.","26.6.18"],["The king came to the den and cried out to Daniel.","26.6.20"],["Daniel answered: \"My God sent His angel and shut the lions' mouths.\"","26.6.22"],["Daniel was not hurt at all, because he trusted in his God.","26.6.23"]]}]},{"id":"esther","t":"Esther","sub":"For such a time as this","sc":"flowers","parts":[{"t":"A new queen","sc":"flowers","m":"love","c":[["The king loved Esther, and he made her queen.","16.2.17"],["Her cousin Mordecai had raised her as his own daughter.","16.2.7"],["Haman, the king's proud official, planned to destroy all the Jews.","16.3.6"],["Mordecai tore his clothes and cried out in sorrow.","16.4.1"]]},{"t":"For such a time as this","sc":"lighthouse","m":"strength","c":[["Mordecai asked Esther to go to the king and plead for her people.","16.4.8"],["But going to the king without being called could mean death.","16.4.11"],["\"Who knows whether you have come to the kingdom for such a time as this?\"","16.4.14"],["Esther said: \"Fast for me. I will go to the king, and if I perish, I perish.\"","16.4.16"]]},{"t":"Sorrow to joy","sc":"dawn","m":"joy","c":[["The king held out his golden sceptre and welcomed her.","16.5.2"],["Esther told the king about wicked Haman's plan.","16.7.6"],["God's people were saved, and they had light, gladness and joy.","16.8.16"],["Their sorrow was turned to joy, and their mourning into celebration.","16.9.22"]]}]},{"id":"jonah","t":"Jonah","sub":"Running from God","sc":"lake","parts":[{"t":"Running away","sc":"rain","m":"fear","c":[["God told Jonah to go to the great city of Nineveh.","31.1.2"],["But Jonah ran the other way and got on a ship.","31.1.3"],["The LORD sent a great wind, and a mighty storm hit the sea.","31.1.4"],["Jonah said: \"Throw me into the sea, and it will become calm.\"","31.1.12"],["They threw him in, and the sea stopped raging.","31.1.15"]]},{"t":"Inside the fish","sc":"lake","m":"rest","c":[["God sent a great fish to swallow Jonah, and he was inside it three days and nights.","31.1.17"],["From inside the fish, Jonah prayed to the LORD.","31.2.1"],["\"Salvation is of the LORD.\"","31.2.9"],["The fish spat Jonah out onto dry land.","31.2.10"]]},{"t":"A second chance","sc":"desert","m":"forgiveness","c":[["God spoke to Jonah a second time: \"Go to Nineveh.\"","31.3.2"],["This time Jonah obeyed.","31.3.3"],["The people of Nineveh believed God and turned to Him.","31.3.5"],["God saw them turn from their evil ways, and He had mercy on them.","31.3.10"],["\"You are a gracious and merciful God, slow to anger and full of kindness.\"","31.4.2"]]}]},{"id":"ruth","t":"Ruth","sub":"Loyal love","sc":"meadow","parts":[{"t":"Where you go, I will go","sc":"path","m":"lonely","c":[["Naomi lost her husband and both her sons in a faraway land.","7.1.5"],["She told her daughters-in-law to go back to their families.","7.1.8"],["But Ruth held on to her.","7.1.14"],["Ruth said: \"Where you go, I will go. Your God will be my God.\"","7.1.16"]]},{"t":"Kindness rewarded","sc":"meadow","m":"love","c":[["In Bethlehem, Ruth gathered leftover grain in the field of Boaz.","7.2.3"],["Boaz was kind to her and told her to stay in his field.","7.2.8"],["\"May the LORD reward your work,\" Boaz said.","7.2.12"],["Boaz married Ruth, and God gave them a son.","7.4.13"],["Their son Obed became the grandfather of King David.","7.4.17"]]}]},{"id":"birth","t":"The Birth of Jesus","sub":"The first Christmas","sc":"snow","parts":[{"t":"The angel's message","sc":"stars","m":"peace","c":[["God sent the angel Gabriel to the town of Nazareth.","41.1.26"],["\"Do not be afraid, Mary. You have found favour with God.\"","41.1.30"],["\"You will have a son, and you will name Him Jesus.\"","41.1.31"],["\"With God nothing shall be impossible.\"","41.1.37"],["Mary said: \"I am the Lord's servant.\"","41.1.38"]]},{"t":"Born in Bethlehem","sc":"snow","m":"joy","c":[["Joseph and Mary travelled to Bethlehem.","41.2.4"],["Mary laid baby Jesus in a manger, because there was no room at the inn.","41.2.7"],["An angel told the shepherds: \"Unto you is born a Saviour, Christ the Lord.\"","41.2.11"],["\"Glory to God in the highest, and on earth peace.\"","41.2.14"],["The shepherds hurried and found the baby lying in the manger.","41.2.16"]]},{"t":"The wise men","sc":"stars","m":"hope","c":[["Wise men from the east came, saying: \"We have seen His star.\"","39.2.2"],["The star went before them until it stopped over where the child was.","39.2.9"],["When they saw the star, they were filled with great joy.","39.2.10"],["They worshipped Him and gave gifts of gold, frankincense and myrrh.","39.2.11"]]}]},{"id":"easter","t":"Easter","sub":"The cross and the empty tomb","sc":"dawn","parts":[{"t":"The last supper","sc":"embers","m":"love","c":[["Jesus sat down for a final meal with His disciples.","41.22.14"],["He broke the bread and said: \"This is my body, given for you.\"","41.22.19"],["He washed His disciples' feet, to show them how to serve.","42.13.5"],["\"Love one another, as I have loved you.\"","42.13.34"]]},{"t":"The garden","sc":"stars","m":"comfort","c":[["In the garden Jesus prayed: \"Not my will, but Yours, be done.\"","41.22.42"],["Judas came with a crowd and betrayed Him.","41.22.47"],["Peter, who had denied Jesus three times, went out and wept bitterly.","41.22.62"]]},{"t":"The cross","sc":"rain","m":"forgiveness","c":[["Jesus carried His cross to the place of the skull.","42.19.17"],["On the cross He prayed: \"Father, forgive them.\"","41.23.34"],["He told the man beside Him: \"Today you will be with me in paradise.\"","41.23.43"],["Jesus said: \"It is finished,\" and gave up His spirit.","42.19.30"],["God so loved the world that He gave His only Son.","42.3.16"]]},{"t":"He is risen","sc":"dawn","m":"hope","c":[["Early on Sunday morning, the women came to the tomb.","41.24.1"],["They found the stone rolled away.","41.24.2"],["The angels said: \"He is not here. He is risen!\"","41.24.6"],["Jesus came to His disciples and said: \"Peace be with you.\"","42.20.19"],["\"I am with you always, even to the end of the world.\"","39.28.20"]]}]}];
+const STORY_BY=Object.fromEntries(STORIES.map(s=>[s.id,s]));
+const SLIDE_MS=9000;
+S.stories=S.stories||{};S.storyLast=S.storyLast||null;
+const IC_LIST='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>';
+const sRef=c=>{const[b,ch,v]=c[1].split(".").map(Number);return{b,c:ch,v}};
+async function sVerse(l,r){try{const bk=await loadBook(l,r.b);const t=bk.c[r.c-1][r.v-1];if(t)return{t,n:bk.n,l}}catch(e){}if(l!=="en")return sVerse("en",r);return null}
+function storyDone(sid){return (S.stories[sid]||0)>=STORY_BY[sid].parts.length}
+function storyNext(){
+ const L=S.storyLast;if(L&&STORY_BY[L.sid]&&L.p<STORY_BY[L.sid].parts.length)return{sid:L.sid,pi:L.p};
+ const s=STORIES.find(s=>!storyDone(s.id));if(s)return{sid:s.id,pi:S.stories[s.id]||0};
+ S.stories={};return{sid:STORIES[0].id,pi:0}}
+function storyCard(sid,pi){
+ const s=STORY_BY[sid],p=s.parts[pi],el=document.createElement("section");
+ el.className="card storyc";el.dataset.sid=sid;el.dataset.pi=pi;el.dataset.music=p.m;el._i=0;el._e=0;
+ el.innerHTML=`<canvas></canvas><div class="sbars">${p.c.map(()=>"<i><b></b></i>").join("")}</div>
+ <p class="skick"></p><h3 class="stitle"></h3><p class="sl"></p><p class="sv"></p><div class="sref"></div>
+ <div class="side"><button class="slsn" aria-label="Listen">${IC.ear}<span>Listen</span></button><button class="ssh" aria-label="Share">${IC.send}<span>Share</span></button><button class="sall" aria-label="All stories">${IC_LIST}<span>Stories</span></button></div>
+ <div class="snext" hidden></div>`;
+ el.querySelector(".skick").textContent=`Bible story · ${s.t} · Part ${pi+1} of ${s.parts.length}`;
+ el.querySelector(".stitle").textContent=p.t;
+ scenes.set(el,{draw:makeScene(p.sc,hash(sid+"|"+pi+"|"+today)),t0:performance.now()-Math.random()*20000});
+ storySlide(el);return el}
+let sSeq=0;
+async function storySlide(el){
+ const s=STORY_BY[el.dataset.sid],p=s.parts[+el.dataset.pi],i=el._i,c=p.c[i],my=++sSeq;el._seq=my;
+ const sl=el.querySelector(".sl"),sv=el.querySelector(".sv"),sr=el.querySelector(".sref");
+ sl.textContent=c[0];sl.classList.remove("in");void sl.offsetWidth;sl.classList.add("in");
+ el.querySelectorAll(".sbars b").forEach((b,k)=>b.style.width=k<i?"100%":"0%");
+ const r=sRef(c),v=await sVerse(S.lang,r);if(el._seq!==my)return;
+ if(v){sv.dataset.l=v.l;sv.textContent=v.t;sr.textContent=`${v.n} ${r.c}:${r.v}`+(v.l==="en"?" (KJV)":"")}else{sv.textContent="";sr.textContent=""}
+ el.classList.toggle("long",(v&&v.t.length>260)||false)}
+function storyMarkDone(el){const sid=el.dataset.sid,pi=+el.dataset.pi,n=STORY_BY[sid].parts.length;
+ S.stories[sid]=Math.max(S.stories[sid]||0,pi+1);S.storyLast={sid,p:pi+1<n?pi+1:n};save()}
+function storyGo(el,d){const n=STORY_BY[el.dataset.sid].parts[+el.dataset.pi].c.length;
+ if(d<0&&el._i===0){el._e=0;el._ended=false;el.querySelector(".snext").hidden=true;return storySlide(el)}
+ if(d>0&&el._i>=n-1){el._e=SLIDE_MS;const bb=el.querySelectorAll(".sbars b")[el._i];if(bb)bb.style.width="100%";return storyEnd(el)}
+ el._i=Math.max(0,Math.min(n-1,el._i+d));el._e=0;el._ended=false;el.querySelector(".snext").hidden=true;storySlide(el)}
+let stActive=null,stLast=performance.now();
+function storyFocus(el){if(stActive&&stActive!==el){try{speechSynthesis.cancel()}catch(e){}stActive.classList.remove("speaking")}
+ stActive=el&&el.classList.contains("storyc")?el:null;if(stActive&&stActive._i===0&&stActive._e===0)storySlide(stActive)}
+function storyVisible(el){return el.closest("#sfeed")?!$("#storyPlayer").hidden:curTab==="feed"}
+(function sLoop(now){const dt=Math.min(now-stLast,200);stLast=now;const el=stActive;
+ if(el&&el.isConnected&&!document.hidden&&storyVisible(el)){
+  if(el.closest("#sfeed")&&!reduce)paint(el,now);
+  if(!el.classList.contains("speaking")){
+   const p=STORY_BY[el.dataset.sid].parts[+el.dataset.pi],n=p.c.length;
+   if(el._e<SLIDE_MS){el._e+=dt;const b=el.querySelectorAll(".sbars b")[el._i];if(b)b.style.width=Math.min(100,el._e/SLIDE_MS*100)+"%";
+    if(el._e>=SLIDE_MS){if(el._i<n-1){el._i++;el._e=0;storySlide(el)}else storyEnd(el)}}}}
+ requestAnimationFrame(sLoop)})(performance.now());
+function storyEnd(el){if(el._ended)return;el._ended=true;storyMarkDone(el);
+ const s=STORY_BY[el.dataset.sid],pi=+el.dataset.pi,nx=el.querySelector(".snext");
+ nx.hidden=false;nx.textContent=pi+1<s.parts.length?`Swipe up for Part ${pi+2}: ${s.parts[pi+1].t}`:"The end · Swipe up";
+ if(el.closest("#sfeed")){setTimeout(()=>{if(stActive===el&&!$("#storyPlayer").hidden){const nxt=el.nextElementSibling;if(nxt)nxt.scrollIntoView({behavior:reduce?"auto":"smooth"})}},1600)}}
+function storySpeak(el){if(!("speechSynthesis" in window))return toast("Read-aloud isn't available on this device");const ss=speechSynthesis;
+ if(el.classList.contains("speaking")){ss.cancel();el.classList.remove("speaking");return}ss.cancel();
+ const line=el.querySelector(".sl").textContent,vt=el.querySelector(".sv").textContent,vl=el.querySelector(".sv").dataset.l||"en";
+ const u1=new SpeechSynthesisUtterance(line);u1.lang="en-GB";u1.rate=.92;
+ const u2=new SpeechSynthesisUtterance(vt+(vl==="en"?". "+el.querySelector(".sref").textContent.replace(" (KJV)",""):""));u2.lang=VL[vl]||"en-GB";u2.rate=.9;
+ const fin=()=>{el.classList.remove("speaking");el._e=SLIDE_MS-1500};u2.onend=fin;u2.onerror=fin;
+ el.classList.add("speaking");ss.speak(u1);if(vt)ss.speak(u2);else u1.onend=fin}
+async function storyShare(el){const s=STORY_BY[el.dataset.sid],p=s.parts[+el.dataset.pi];
+ const msg=`*${s.t} · ${p.t}*\n\n${el.querySelector(".sl").textContent}\n\n"${el.querySelector(".sv").textContent}"\n— ${el.querySelector(".sref").textContent}\n\nWatch this Bible story in The Bible (South Indian Version): ${APP_URL}`;
+ if(navigator.share){try{await navigator.share({text:msg});return}catch(e){if(e.name==="AbortError")return}}
+ window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank")}
+function storyTap(el,e){
+ if(e.target.closest(".slsn"))return storySpeak(el);
+ if(e.target.closest(".ssh"))return storyShare(el);
+ if(e.target.closest(".sall")){closeStory();return tab("stories")}
+ if(e.target.closest(".side"))return;
+ if(el.classList.contains("speaking")){speechSynthesis.cancel();el.classList.remove("speaking")}
+ const r=el.getBoundingClientRect();storyGo(el,e.clientX<r.left+r.width*.3?-1:1)}
+/* feed: one story series per round */
+const fStory=new Set();
+function storyFeedParts(){let {sid,pi}=storyNext();
+ if(fStory.has(sid)){const k=STORIES.findIndex(s=>s.id===sid);const nx=[...STORIES.slice(k+1),...STORIES.slice(0,k)].find(s=>!fStory.has(s.id)&&!storyDone(s.id))||STORIES.find(s=>!fStory.has(s.id));if(!nx)return[];sid=nx.id;pi=storyDone(sid)?0:(S.stories[sid]||0)}
+ fStory.add(sid);const s=STORY_BY[sid],out=[];for(let i=pi;i<s.parts.length;i++)out.push(storyCard(sid,i));return out}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeStory()});
+/* player */
+const sObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){storyFocus(e.target);if(e.target.classList.contains("storyc"))playFor(e.target)}},{threshold:[.6]});
+function openStory(sid,pi){const s=STORY_BY[sid],box=$("#sfeed");box.innerHTML="";
+ s.parts.forEach((p,i)=>{const c=storyCard(sid,i);box.append(c);sObs.observe(c)});
+ const nx=STORIES[(STORIES.indexOf(s)+1)%STORIES.length],end=document.createElement("section");end.className="card send";
+ end.innerHTML=`<p class="skick">The end</p><h3 class="stitle"></h3><p class="sub" style="color:#fffd;margin:6px 0 22px"></p><div class="row2" style="max-width:320px"><button class="wide" data-nx>Next story: </button></div><div class="row2" style="max-width:320px;margin-top:10px"><button class="wide sec" data-all>All stories</button></div>`;
+ end.querySelector(".stitle").textContent=s.t;end.querySelector(".sub").textContent="You finished this story. Share it with someone today.";
+ end.querySelector("[data-nx]").textContent="Next story: "+nx.t;
+ end.querySelector("[data-nx]").onclick=()=>openStory(nx.id,0);end.querySelector("[data-all]").onclick=()=>{closeStory();renderStories()};
+ box.append(end);sObs.observe(end);
+ $("#storyPlayer").hidden=false;if(S.sound&&M.init())musUI();
+ requestAnimationFrame(()=>{const t=box.children[Math.min(pi,s.parts.length-1)];box.scrollTop=t.offsetTop;storyFocus(t);playFor(t)})}
+function closeStory(){if($("#storyPlayer").hidden)return;$("#storyPlayer").hidden=true;try{speechSynthesis.cancel()}catch(e){}stActive=null;$("#sfeed").innerHTML="";if(curTab==="stories")renderStories()}
+$("#sClose").onclick=closeStory;
+$("#sfeed").addEventListener("click",e=>{const c=e.target.closest(".storyc");if(c)storyTap(c,e)});
+/* stories tab */
+function renderStories(){const b=$("#tStories");const L=S.storyLast;
+ const cont=L&&STORY_BY[L.sid]&&L.p<STORY_BY[L.sid].parts.length?STORY_BY[L.sid]:null;
+ b.innerHTML=`<h2>Bible stories</h2><p class="sub">One-minute stories from the Bible, with the real verse under every line. Swipe up for the next part.</p>
+ ${cont?`<button class="box scont" data-sid="${cont.id}" data-pi="${L.p}"><span class="small" style="color:var(--acc);font-weight:700">Continue</span><b></b><span class="small"></span></button>`:""}
+ <div class="sgrid">${STORIES.map(s=>{const w=Math.min(S.stories[s.id]||0,s.parts.length);return `<button class="stile" data-sid="${s.id}"><canvas width="300" height="380"></canvas><span class="stx"><b></b><small>${s.parts.length} parts · ${w>=s.parts.length?"Watched ✓":w?`${w} of ${s.parts.length} watched`:"About "+s.parts.length+" min"}</small></span></button>`}).join("")}</div>
+ <p class="small" style="margin-top:18px">Each line is a simple retelling. The verse under it is word for word from the Bible in your chosen language.</p>`;
+ if(cont){const c=b.querySelector(".scont");c.querySelector("b").textContent=cont.t;c.querySelector(".small:last-child").textContent=`Part ${L.p+1} of ${cont.parts.length}: ${cont.parts[L.p].t}`}
+ b.querySelectorAll(".stile").forEach((t,k)=>{const s=STORIES[k];t.querySelector("b").textContent=s.t;
+  const cv=t.querySelector("canvas"),x=cv.getContext("2d");try{makeScene(s.sc,hash(s.id))(x,300,380,12)}catch(e){}});
+ b.onclick=e=>{const t=e.target.closest("[data-sid]");if(!t)return;const sid=t.dataset.sid;
+  const pi=t.dataset.pi!==undefined?+t.dataset.pi:(storyDone(sid)?0:(S.stories[sid]||0));openStory(sid,pi)}}
 
 /* ---------- mood + language ---------- */
 function openMood(){pickMood=[...S.moods];const ch=$("#moodChips");ch.innerHTML="";
